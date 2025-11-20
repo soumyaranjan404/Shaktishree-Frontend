@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #e0e0e0 !important;
+  color: #000000;
+  overflow-x: hidden;
+}
+
+/* --- your existing background can stay as it is --- */
+/* .dashboard-bg { ... } */
+
+
+/* ===== NEON GLASS CARD (TOP STATS) ===== */
+.neo-stat-card {
+  position: relative;
+  border-radius: 20px;
+  padding: 18px 20px;
+  overflow: hidden;
+  background: radial-gradient(circle at top left, #363b5b 0, #181a25 40%, #111319 100%);
+  color: #f9fafb;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease;
+}
+
+.neo-stat-card:hover {
+  transform: translateY(-4px);
+  /* box-shadow:
+    0 30px 60px rgba(5, 10, 25, 0.95),
+    0 0 35px rgba(190, 242, 100, 0.35);
+  border-color: rgba(190, 242, 100, 0.4); */
+}
+
+/* gradient “blob” overlay inside card */
+.neo-stat-gradient {
+  position: absolute;
+  inset: 0;
+  opacity: 0.85;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* tiny glowing circle in top-right like in reference image */
+.neo-stat-orb {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  width: 80px;
+  height: 80px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  background: radial-gradient(circle at 30% 30%, #ffffff 0, rgba(255, 255, 255, 0) 60%);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.7);
+  opacity: 0.85;
+}
+
+/* content sits above gradients */
+.neo-stat-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.neo-stat-label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.85);
+}
+
+.neo-stat-value {
+  margin-top: 6px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #f9fafb;
+}
+
+.neo-stat-icon-wrap {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* background: rgba(15, 23, 42, 0.7); */
+  /* box-shadow: 0 0 18px rgba(0, 0, 0, 0.6); */
+}
